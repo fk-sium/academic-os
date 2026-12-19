@@ -77,3 +77,8 @@ Use the search box in the top bar to search titles and short details across save
 7. Archive sources you do not want in the active list. The archive can be restored later; Delete permanently removes the record.
 
 Literature records are stored in this browser's IndexedDB. Include them in your regular JSON backup. The product does not fetch paywalled papers or automatically download source documents.
+
+
+### Backups and literature records
+
+The current JSON backup includes your literature library as well as ideas, notes, learning paths and dataset tables. Version 1 backups made before the literature manager was added can still be restored; they simply contain no literature records. Restore merges records by ID and keeps unrelated records already in the browser.
