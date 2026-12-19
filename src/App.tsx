@@ -5,7 +5,7 @@ import {
   GraduationCap, Layers3, Library, Lightbulb, Menu, Microscope, Moon,
   Plus, Search, Settings2, Sun, Target, Trash2, Upload, X,
 } from "lucide-react";
-import { academicDb, type DatasetRecord, type KnowledgeNote, type LearningPath, type ResearchIdea } from "./data/db";
+import { academicDb, type DatasetRecord, type KnowledgeNote, type LearningPath, type LiteratureItem, type ResearchIdea } from "./data/db";
 import LiteratureManager from "./components/LiteratureManager";
 
 type ModuleId = "overview" | "research" | "statistics" | "knowledge" | "learning";
@@ -72,6 +72,7 @@ function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [ideas, setIdeas] = useState<ResearchIdea[]>([]);
+  const [literature, setLiterature] = useState<LiteratureItem[]>([]);
   const [notes, setNotes] = useState<KnowledgeNote[]>([]);
   const [paths, setPaths] = useState<LearningPath[]>([]);
   const [datasets, setDatasets] = useState<DatasetRecord[]>([]);
@@ -82,11 +83,12 @@ function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [a, b, c, d] = await Promise.all([
-        academicDb.researchIdeas.toArray(), academicDb.notes.toArray(),
+      const [a, literatureItems, b, c, d] = await Promise.all([
+        academicDb.researchIdeas.toArray(), academicDb.literature.toArray(), academicDb.notes.toArray(),
         academicDb.learningPaths.toArray(), academicDb.datasets.toArray(),
       ]);
       setIdeas(a.sort((x, y) => y.updatedAt.localeCompare(x.updatedAt)));
+      setLiterature(literatureItems.sort((x, y) => y.updatedAt.localeCompare(x.updatedAt)));
       setNotes(b.sort((x, y) => y.updatedAt.localeCompare(x.updatedAt)));
       setPaths(c.sort((x, y) => y.updatedAt.localeCompare(x.updatedAt)));
       setDatasets(d.sort((x, y) => y.updatedAt.localeCompare(x.updatedAt)));
@@ -99,10 +101,11 @@ function App() {
   const goTo = (id: ModuleId) => { setActive(id); setMobileOpen(false); setEditing(null); setShowForm(false); };
   const allSearchable = useMemo(() => [
     ...ideas.map((r) => ({ kind: "Research idea", title: r.title, detail: r.researchArea, id: r.id, module: "research" as ModuleId })),
+    ...literature.map((r) => ({ kind: "Literature", title: r.title, detail: r.authors + " " + r.publication, id: r.id, module: "research" as ModuleId })),
     ...notes.map((r) => ({ kind: "Note", title: r.title, detail: r.subject, id: r.id, module: "knowledge" as ModuleId })),
     ...paths.map((r) => ({ kind: "Learning path", title: r.title, detail: r.description, id: r.id, module: "learning" as ModuleId })),
     ...datasets.map((r) => ({ kind: "Dataset", title: r.title, detail: r.fileName, id: r.id, module: "statistics" as ModuleId })),
-  ], [ideas, notes, paths, datasets]);
+  ], [ideas, literature, notes, paths, datasets]);
   const searchResults = query.trim() ? allSearchable.filter((r) => (r.title + " " + r.detail + " " + r.kind).toLowerCase().includes(query.toLowerCase())).slice(0, 8) : [];
 
   const createNew = () => { setEditing(null); setShowForm(true); };
