@@ -2,22 +2,22 @@
 
 ## Architecture decision
 
-Academic OS will use a **local-first static web architecture**. This is the only dependable baseline that avoids requiring a paid backend, paid database, paid hosting plan or paid AI API.
+Academic OS will use a **local-first static web architecture**. It is intentionally non-AI and avoids requiring a paid backend, paid database, paid hosting plan, paid API or model runtime.
 
 ## Components
 
 | Layer | Choice | Purpose |
 |---|---|---|
 | UI | React + TypeScript + Vite | Static web application |
-| Styling | Tailwind CSS + accessible component primitives | Premium interface |
+| Styling | Tailwind CSS + accessible component primitives (planned) | Premium interface |
 | Hosting | GitHub Pages | Static deployment |
 | Persistence | IndexedDB via Dexie.js | Structured local records |
 | File storage | IndexedDB / browser file APIs | Local attachments |
 | Encryption | Web Crypto API | Optional encrypted local vault |
-| Statistics | JavaScript statistical libraries | Local computation |
+| Statistics | JavaScript statistical libraries | Local deterministic computation |
 | Python option | Pyodide | Python-in-browser, where practical |
 | Charts | Plotly.js | Interactive visualizations |
-| AI | Ollama on user's own computer | Local inference, no API fee |
+| Search | Local indexing and deterministic text search | Search user-owned records |
 | Source control | GitHub Free | Public source repository |
 
 ## Data flow
@@ -27,7 +27,7 @@ Academic OS will use a **local-first static web architecture**. This is the only
 3. Dexie repositories persist records in IndexedDB.
 4. File blobs are stored locally and referenced by record IDs.
 5. Statistics calculations run in the browser (or Pyodide worker).
-6. AI requests go to the user's explicitly configured local Ollama endpoint.
+6. Search indexes local records and returns matching source records.
 7. Export/backup serializes selected records and attachments into a downloadable archive.
 
 ## Local-first trade-offs
@@ -43,22 +43,15 @@ Academic OS will use a **local-first static web architecture**. This is the only
 
 There is no remote identity server. Initial single-user access can use an optional local vault passphrase and Web Crypto encryption. This is local privacy protection, not account recovery or server-side authentication. If the passphrase is lost and no backup exists, encrypted data may be unrecoverable. The app must explain this clearly.
 
-## Local AI
+## Non-AI product boundary
 
-The current target hardware is Windows with 8GB RAM and no dedicated GPU. Use the constrained CPU-only profile in `docs/LOCAL_AI_HARDWARE_PROFILE.md`.
-
-- The app uses a provider adapter and a no-AI fallback.
-- Ollama is optional and runs on the user's own computer.
-- Start by testing a 1B–1.5B 4-bit model with a 2K context.
-- A 2B–3B model is experimental only if memory headroom allows.
-- Do not recommend 7B/8B models as the default on an 8GB Windows machine.
-- One model and one active request at a time.
-- Model download requires explicit user confirmation.
-- Retrieval from IndexedDB happens before generation; send only a few relevant snippets.
-- Statistical calculations are deterministic and local; AI only explains computed results.
-- No cloud AI fallback is enabled.
-- AI unavailability must not disable core product functionality.
-- Browser-to-localhost connectivity and Ollama CORS configuration must be documented and tested.
+- No AI assistant, chat interface, language model or inference provider.
+- No Ollama installation, model download or local inference server.
+- No paid or free external AI API.
+- No automatic transmission of user notes, papers, datasets or prompts to AI services.
+- Help and explanations use curated documentation, formulas, worked examples and transparent deterministic rules.
+- Research and citation tools organize user-provided source metadata; they do not invent publications or findings.
+- Statistical values are calculated by deterministic local code. Explanatory text must describe the actual calculated values and assumptions.
 
 ## GitHub Pages constraints
 
@@ -74,9 +67,10 @@ GitHub Pages serves static files only. It cannot safely host secrets, private AP
 The project must not:
 - require Firebase Blaze;
 - require paid Firebase Storage or Functions;
-- require a paid AI API;
+- require a paid API or AI service;
 - require a paid hosting or database plan;
 - require a paid domain;
-- trigger a billable service automatically.
+- trigger a billable service automatically;
+- download large runtimes or models without an explicit user action (the baseline has no model runtime).
 
-Any proposal that changes these constraints requires explicit owner approval. The default remains ৳0.
+Any proposal that changes these constraints requires explicit owner approval. The default remains ৳0 and non-AI.
