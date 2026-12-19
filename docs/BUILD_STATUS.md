@@ -22,7 +22,9 @@ Last updated: 2026-12-20
 
 - [x] Verify production build for the core functional update (GitHub Actions TypeScript + Vite build passed on commit `af4112660ac36ea708a94411caa1b77a7957873f`).
 - [ ] Enable GitHub Pages in repository settings and verify deployment. The latest build passed. Deployment still fails at the GitHub Pages deployment step with HTTP 404 because Pages has not been enabled in repository settings.
-- [ ] Research Lab: literature manager, review matrix, research project workspaces, research design templates, writing studio and journal.
+- [x] Research Lab: literature manager with bibliographic metadata, source links, abstract/summary, tags and archive/restore.
+- [x] Research Lab: structured review matrix for method, key findings, limitations, relevance and include/maybe/exclude decision.
+- [ ] Research Lab: research project workspaces, research design templates, writing studio and journal.
 - [ ] Statistics Lab: XLSX import, missing-value/duplicate inspection, charts, correlation, regression, t-tests, ANOVA, chi-square and confidence intervals.
 - [ ] Knowledge Base: concept cards, course libraries, case-study records, backlinks and document text indexing.
 - [ ] Learning Hub: course manager, skill tracker, quizzes, practice exercises and learning journal.
@@ -33,7 +35,7 @@ Last updated: 2026-12-20
 
 ## Current status
 
-The first functional milestone is implemented in the repository. The four module areas now have working core workflows rather than placeholder-only pages. This is not yet the complete PRD: the advanced workspaces and inferential statistics listed above remain planned. Build and deployment status must be confirmed from the latest GitHub Actions run before calling the current release verified.
+The core four-module milestone and the first Research Lab literature/review workflow are implemented in the repository. This is not yet the complete PRD: the advanced workspaces and inferential statistics listed above remain planned. Build and deployment status must be confirmed from the latest GitHub Actions run before calling the current release verified.
 
 ## Non-negotiable product policy
 
