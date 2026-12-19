@@ -64,3 +64,16 @@ Use the search box in the top bar to search titles and short details across save
 - Avoid importing sensitive data on a shared computer.
 - Do not store passwords or other secrets in notes.
 - Academic OS is intentionally non-AI and requires no AI model, AI API, subscription or paid service.
+
+
+## Research Lab — literature manager
+
+1. Open **Research Lab** and scroll below your research ideas to **Literature manager**.
+2. Select **Add source** to save a journal paper, article, report, book chapter or other source.
+3. Record the title, authors, year, journal/publisher, DOI or URL, and abstract/summary.
+4. Add your review notes: research method, key findings, limitations and relevance.
+5. Set a decision: Include, Maybe, Exclude or Not decided. This is a personal screening aid, not an automated systematic-review protocol.
+6. Use **Review / edit** to update a source. Use the search box to find sources by title, author, publication, findings or tags.
+7. Archive sources you do not want in the active list. The archive can be restored later; Delete permanently removes the record.
+
+Literature records are stored in this browser's IndexedDB. Include them in your regular JSON backup. The product does not fetch paywalled papers or automatically download source documents.
