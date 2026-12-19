@@ -52,9 +52,6 @@ function parseCSV(input: string): { headers: string[]; rows: string[][] } {
   const normalized = rows.map((r) => headers.map((_, i) => (r[i] ?? "").trim()));
   return { headers, rows: normalized };
 }
-function numericValues(dataset: DatasetRecord, column: number): number[] {
-  return dataset.rows.map((row) => (row[column] ?? "").trim()).filter((raw) => raw !== "").map(Number).filter((v) => Number.isFinite(v));
-}
 function describe(values: number[]) {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
