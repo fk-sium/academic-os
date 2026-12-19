@@ -74,3 +74,26 @@ button{cursor:pointer}
   .literature-search { max-width: none; }
 }
 @media (max-width: 440px) { .review-matrix { grid-template-columns: 1fr; } }
+
+
+/* Combined research, knowledge and learning workspaces */
+.workspace-panel { margin:28px 0 12px; padding:20px; border:1px solid var(--line); border-radius:13px; background:var(--panel); }
+.workspace-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:18px; }
+.workspace-panel-heading h2 { margin:7px 0 5px; font:700 22px Manrope,sans-serif; letter-spacing:-.5px; }
+.workspace-panel-heading p { margin:0; color:var(--muted); font-size:11px; line-height:1.6; }
+.workspace-tabs { display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--line); padding-bottom:10px; }
+.workspace-tabs button { border:1px solid var(--line); border-radius:7px; background:transparent; color:var(--muted); padding:8px 11px; font-size:10px; }
+.workspace-tabs button.active { background:#9b83ef20; border-color:#9b83ef80; color:var(--text); }
+.workspace-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; color:var(--muted); font-size:10px; }
+.workspace-toolbar input { width:min(360px,100%); border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--text); padding:9px 10px; font:inherit; }
+.workspace-card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.workspace-record { min-width:0; padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
+.workspace-record h3 { margin:10px 0 6px; font:650 13px Manrope,sans-serif; overflow-wrap:anywhere; }
+.workspace-record p { margin:0; color:var(--muted); font-size:10px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; max-height:110px; overflow:auto; }
+.record-meta { margin-top:8px; color:var(--muted); font-size:9px; line-height:1.5; overflow-wrap:anywhere; }
+.workspace-modal { max-height:90vh; overflow:auto; }
+.workspace-modal textarea { min-height:76px; }
+.workspace-modal .large-textarea { min-height:180px; }
+.progress-track { height:6px; overflow:hidden; margin-top:12px; border-radius:99px; background:var(--panel2); }
+.progress-track span { display:block; height:100%; border-radius:99px; background:#8b78e6; }
+@media(max-width:760px){.workspace-panel-heading{flex-direction:column}.workspace-card-grid{grid-template-columns:1fr}.workspace-panel{padding:14px}.workspace-tabs{gap:5px}.workspace-tabs button{flex:1;padding:8px 6px}}
