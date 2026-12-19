@@ -48,7 +48,7 @@ function parseCSV(input: string): { headers: string[]; rows: string[][] } {
   return { headers, rows: normalized };
 }
 function numericValues(dataset: DatasetRecord, column: number): number[] {
-  return dataset.rows.map((row) => Number(row[column])).filter((v) => Number.isFinite(v) && String(v).trim() !== "");
+  return dataset.rows.map((row) => (row[column] ?? "").trim()).filter((raw) => raw !== "").map(Number).filter((v) => Number.isFinite(v));
 }
 function describe(values: number[]) {
   if (!values.length) return null;
@@ -77,7 +77,6 @@ function App() {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<AnyRecord | null>(null);
   const [showForm, setShowForm] = useState(false);
-  const [selectedDataset, setSelectedDataset] = useState("");
   const [selectedColumn, setSelectedColumn] = useState(0);
   const [showArchived, setShowArchived] = useState(false);
 
@@ -138,7 +137,7 @@ function App() {
   };
 
   const exportBackup = async () => {
-    const backup = { product: "Academic OS", version: 1, exportedAt: now(), ideas: await academicDb.researchIdeas.toArray(), notes: await academicDb.notes.toArray(), paths: await academicDb.learningPaths.toArray(), datasets: await academicDb.datasets.toArray() };
+    const backup = { product: "Academic OS", version: 1, exportedAt: now(), ideas: await academicDb.researchIdeas.toArray(), notes: await academicDb.notes.toArray(), paths: await academicDb.learningPaths.toArray(), datasets: (await academicDb.datasets.toArray()).map(({ blob: _blob, ...record }) => record) };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     downloadBlob(blob, "academic-os-backup.json");
   };
@@ -150,7 +149,7 @@ function App() {
         if (Array.isArray(data.ideas)) await academicDb.researchIdeas.bulkPut(data.ideas);
         if (Array.isArray(data.notes)) await academicDb.notes.bulkPut(data.notes);
         if (Array.isArray(data.paths)) await academicDb.learningPaths.bulkPut(data.paths);
-        if (Array.isArray(data.datasets)) await academicDb.datasets.bulkPut(data.datasets);
+        if (Array.isArray(data.datasets)) await academicDb.datasets.bulkPut(data.datasets.map((item: Omit<DatasetRecord, "blob"> & { blob?: unknown }) => ({ ...item, blob: new Blob([item.rows.map((row) => row.join(",")).join("\\n")], { type: item.mimeType || "text/csv" }) })));
       });
       await refresh(); setError("");
       window.alert("Backup restored. Matching IDs were updated; other records were retained.");
