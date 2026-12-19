@@ -5,7 +5,7 @@ import { academicDb, type LiteratureItem } from "../data/db";
 const stamp = () => new Date().toISOString();
 const makeId = () => crypto.randomUUID();
 
-const emptyItem = (): Omit<LiteratureItem, "id" | "createdAt" | "updatedAt" | "tags"> => ({
+const emptyItem = (): Omit<LiteratureItem, "id" | "createdAt" | "updatedAt" | "tags" | "archivedAt"> => ({
   title: "", authors: "", year: "", publication: "", doi: "", url: "",
   abstract: "", researchMethod: "", keyFindings: "", limitations: "",
   relevance: "not-reviewed", decision: "not-decided", personalNotes: "",
