@@ -13,7 +13,7 @@ export interface ResearchIdea extends BaseRecord {
   description: string;
   researchArea: string;
   researchQuestion: string;
-  status: "inbox" | "exploring" | "developing" | "archived";
+  status: "inbox" | "exploring" | "developing" | "completed";
   feasibility: "low" | "medium" | "high" | "unassessed";
 }
 
@@ -27,6 +27,7 @@ export interface LearningPath extends BaseRecord {
   description: string;
   status: "not-started" | "in-progress" | "completed" | "paused";
   progress: number;
+  targetDate: string;
 }
 
 export interface DatasetRecord extends BaseRecord {
@@ -35,6 +36,8 @@ export interface DatasetRecord extends BaseRecord {
   sizeBytes: number;
   rowCount: number;
   columnCount: number;
+  headers: string[];
+  rows: string[][];
   blob: Blob;
 }
 
@@ -47,6 +50,12 @@ class AcademicDatabase extends Dexie {
   constructor() {
     super("AcademicOS");
     this.version(1).stores({
+      researchIdeas: "id, title, researchArea, status, createdAt, updatedAt, *tags",
+      notes: "id, title, subject, pinned, createdAt, updatedAt, *tags",
+      learningPaths: "id, title, status, createdAt, updatedAt, *tags",
+      datasets: "id, title, fileName, createdAt, updatedAt, *tags",
+    });
+    this.version(2).stores({
       researchIdeas: "id, title, researchArea, status, createdAt, updatedAt, *tags",
       notes: "id, title, subject, pinned, createdAt, updatedAt, *tags",
       learningPaths: "id, title, status, createdAt, updatedAt, *tags",
