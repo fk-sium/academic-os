@@ -48,10 +48,10 @@ Do not clear browser site data unless you have exported a backup first. Use the 
 ### Current Statistics Lab limitations
 
 - CSV import is supported in this milestone; XLSX import is not yet implemented.
-- Descriptive statistics are currently available; inferential tests, correlation, regression and charts remain future work.
+- Correlation and simple linear regression are exploratory summaries; inferential tests and confidence intervals are not yet available. A histogram is provided; scatterplots are still planned.
 - Variance and standard deviation use population formulas (divide by N).
 - Missing and non-numeric values are excluded from numeric summaries.
-- These summaries do not choose a statistical test for your study design.
+- Correlation does not establish causation. These summaries do not choose a statistical test for your study design.
 
 ## Global search
 
