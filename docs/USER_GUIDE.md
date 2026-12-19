@@ -1,0 +1,66 @@
+# Academic OS — First Functional Milestone User Guide
+
+## Open the project
+
+The source repository is:
+https://github.com/fk-sium/academic-os
+
+After GitHub Pages is enabled and deployment succeeds, the app will be available at:
+https://fk-sium.github.io/academic-os/
+
+## Where your data lives
+
+Academic OS stores records in IndexedDB inside the browser profile on the device where you use it. It does not currently sync data between browsers or devices. Private records are not stored in the GitHub repository.
+
+Do not clear browser site data unless you have exported a backup first. Use the sidebar's **Export backup** action regularly. Keep the downloaded JSON backup somewhere safe. **Restore backup** imports the records; matching IDs are updated and other records are retained.
+
+## Research Lab
+
+1. Open Research Lab.
+2. Select **New idea**.
+3. Enter a title, research area, research question, description, status, feasibility and optional tags.
+4. Save the idea.
+5. Use Edit to update it, Archive to hide it from the active list, View archive to restore it, or Delete to permanently remove it.
+
+## Knowledge Base
+
+1. Open Knowledge Base.
+2. Select **New note**.
+3. Enter a title, subject/course, note content and optional tags.
+4. Save. Edit, archive, restore or delete notes from their cards.
+
+## Learning Hub
+
+1. Open Learning Hub.
+2. Select **New learning path**.
+3. Enter a title, description, status, progress percentage, optional target date and tags.
+4. Update the progress percentage as you learn.
+
+## Statistics Lab
+
+1. Prepare a CSV file with one header row. Each following row should contain one observation.
+2. Open Statistics Lab and choose **Import CSV**.
+3. Select a dataset from the list.
+4. Choose a column. Numeric cells are used for descriptive summaries; blank and non-numeric cells are excluded.
+5. Review count, mean, median, mode, minimum, maximum, population variance and population standard deviation.
+6. Review the data preview or download the original CSV.
+
+### Current Statistics Lab limitations
+
+- CSV import is supported in this milestone; XLSX import is not yet implemented.
+- Descriptive statistics are currently available; inferential tests, correlation, regression and charts remain future work.
+- Variance and standard deviation use population formulas (divide by N).
+- Missing and non-numeric values are excluded from numeric summaries.
+- These summaries do not choose a statistical test for your study design.
+
+## Global search
+
+Use the search box in the top bar to search titles and short details across saved research ideas, notes, learning paths and datasets. Select a result to open its module.
+
+## Important safety notes
+
+- This is an early functional milestone, not the finished PRD.
+- Keep backups. Browser storage is not a substitute for a separate backup.
+- Avoid importing sensitive data on a shared computer.
+- Do not store passwords or other secrets in notes.
+- Academic OS is intentionally non-AI and requires no AI model, AI API, subscription or paid service.
