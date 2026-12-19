@@ -151,7 +151,7 @@ function App() {
     try {
       const data = JSON.parse(await file.text());
       if (data.product !== "Academic OS") throw new Error("This is not an Academic OS backup.");
-      await academicDb.transaction("rw", academicDb.researchIdeas, academicDb.literature, academicDb.researchProjects, academicDb.writingDrafts, academicDb.researchJournal, academicDb.notes, academicDb.knowledgeResources, academicDb.learningPaths, academicDb.learningCourses, academicDb.skills, academicDb.learningJournal, academicDb.datasets, async () => {
+      await academicDb.transaction("rw", [academicDb.researchIdeas, academicDb.literature, academicDb.researchProjects, academicDb.writingDrafts, academicDb.researchJournal, academicDb.notes, academicDb.knowledgeResources, academicDb.learningPaths, academicDb.learningCourses, academicDb.skills, academicDb.learningJournal, academicDb.datasets], async () => {
         if (Array.isArray(data.ideas)) await academicDb.researchIdeas.bulkPut(data.ideas);
         if (Array.isArray(data.literature)) await academicDb.literature.bulkPut(data.literature);
         if (Array.isArray(data.projects)) await academicDb.researchProjects.bulkPut(data.projects);
