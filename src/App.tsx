@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  Activity, ArrowUpRight, BookOpen, BrainCircuit, ChartNoAxesCombined,
+  Activity, ArrowUpRight, BookOpen, ChartNoAxesCombined,
   Command, FileText, FolderOpen, GraduationCap, Layers3,
   Library, Lightbulb, Menu, Microscope, Moon, Search, Settings2,
   Sparkles, Sun, Target, X,
@@ -59,7 +59,6 @@ function App() {
         <div className="sidebar-divider" />
         <div className="workspace-label">TOOLS</div>
         <button className="nav-item muted-nav" onClick={() => goTo("knowledge")}><FolderOpen size={18} /><span>My files</span></button>
-        <button className="nav-item muted-nav" onClick={() => goTo("overview")}><BrainCircuit size={18} /><span>AI assistant</span><span className="soon-tag">LOCAL AI</span></button>
 
         <div className="sidebar-spacer" />
         <div className="storage-card">
@@ -119,7 +118,7 @@ function Overview({ onOpen }: { onOpen: (id: ModuleId) => void }) {
 
     <section className="bottom-grid">
       <div className="panel welcome-panel"><div className="panel-heading"><div><span className="eyebrow">A GOOD PLACE TO START</span><h3>Build your academic foundation</h3></div><Target size={19} /></div><p>Capture a question, save a useful concept or map out a skill you want to develop. Your workspace will grow with you.</p><div className="starter-links"><button onClick={() => onOpen("research")}><Lightbulb size={16} /> Save a research idea <ArrowUpRight size={14} /></button><button onClick={() => onOpen("knowledge")}><FileText size={16} /> Create your first note <ArrowUpRight size={14} /></button><button onClick={() => onOpen("learning")}><GraduationCap size={16} /> Plan a learning path <ArrowUpRight size={14} /></button></div></div>
-      <div className="panel assistant-panel"><div className="assistant-badge"><BrainCircuit size={18} /></div><span className="eyebrow">YOUR RESEARCH COMPANION</span><h3>Intelligence, kept close.</h3><p>Academic OS is designed for local AI assistance. Connect a model running on your own computer when you're ready.</p><div className="local-status"><span className="status-indicator" /> LOCAL AI CONNECTOR <span className="status-pending">SETUP PENDING</span></div></div>
+      <div className="panel local-panel"><div className="local-panel-badge"><Activity size={18} /></div><span className="eyebrow">BUILT AROUND YOUR WORK</span><h3>Your data stays yours.</h3><p>Academic OS uses local browser storage and transparent tools. No AI services, model downloads or paid APIs are part of this workspace.</p><div className="local-status">LOCAL-FIRST WORKSPACE <span className="status-ready">NON-AI BY DESIGN</span></div></div>
     </section>
   </div>;
 }
