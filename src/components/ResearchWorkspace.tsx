@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { BookOpen, FilePenLine, Plus, Trash2, X } from "lucide-react";
-import { academicDb, type ResearchProject, type WritingDraft, type ResearchJournalEntry } from "../data/db";
+import { academicDb, type BaseRecord, type ResearchProject, type WritingDraft, type ResearchJournalEntry } from "../data/db";
 type Kind="project"|"draft"|"journal";
 const stamp=()=>new Date().toISOString(); const uid=()=>crypto.randomUUID();
 const fresh=(kind:Kind):Record<string,string>=>kind==="project"?{title:"",researchArea:"",researchQuestion:"",objectives:"",methodology:"",designTemplate:"survey",status:"planning",startDate:"",targetDate:"",milestones:"",projectNotes:"",tags:""}:kind==="draft"?{title:"",projectId:"",section:"Introduction",content:"",status:"outline",tags:""}:{title:"",projectId:"",entryDate:new Date().toISOString().slice(0,10),entryType:"progress",content:"",tags:""};
@@ -9,7 +9,7 @@ export default function ResearchWorkspace(){
  const [editing,setEditing]=useState<{kind:Kind;id:string}|null>(null);const [form,setForm]=useState<Record<string,string>>(fresh("project"));const [open,setOpen]=useState(false);const [filter,setFilter]=useState("");const [error,setError]=useState("");const [showArchived,setShowArchived]=useState(false);
  const refresh=async()=>{const [p,d,j]=await Promise.all([academicDb.researchProjects.toArray(),academicDb.writingDrafts.toArray(),academicDb.researchJournal.toArray()]);setProjects(p.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)));setDrafts(d.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)));setJournal(j.sort((a,b)=>b.entryDate.localeCompare(a.entryDate)));};
  useEffect(()=>{void refresh();},[]);
- const activeProjects=projects.filter(x=>!x.archivedAt);const records=tab==="project"?projects:tab==="draft"?drafts:journal;
+ const activeProjects=projects.filter(x=>!x.archivedAt);const records:BaseRecord[]=tab==="project"?projects:tab==="draft"?drafts:journal;
  const visible=useMemo(()=>records.filter(x=>Boolean(x.archivedAt)===showArchived&&(x.title+" "+x.tags.join(" ")).toLowerCase().includes(filter.toLowerCase())),[records,filter,showArchived]);
  const begin=(kind:Kind,record?:ResearchProject|WritingDraft|ResearchJournalEntry)=>{setTab(kind);setEditing(record?{kind,id:record.id}:null);const src=record?Object.fromEntries(Object.entries(record).map(([k,v])=>[k,Array.isArray(v)?v.join(", "):String(v??"")])):fresh(kind);setForm(src);setOpen(true);setError("");};
  const save=async(e:React.FormEvent)=>{e.preventDefault();if(!form.title.trim()){setError("A title is required.");return;}const time=stamp();const old=editing?records.find(x=>x.id===editing.id):undefined;const base={id:editing?.id??uid(),title:form.title.trim(),createdAt:old?.createdAt??time,updatedAt:time,tags:(form.tags??"").split(",").map(x=>x.trim()).filter(Boolean)};
