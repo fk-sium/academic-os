@@ -6,6 +6,7 @@ import {
   Plus, Search, Settings2, Sun, Target, Trash2, Upload, X,
 } from "lucide-react";
 import { academicDb, type DatasetRecord, type KnowledgeNote, type LearningPath, type LiteratureItem, type ResearchIdea } from "./data/db";
+import { correlationAndRegression, duplicateRowCount, histogram, missingByColumn, numericColumn, pairedNumericRows } from "./data/statistics";
 import LiteratureManager from "./components/LiteratureManager";
 import ResearchWorkspace from "./components/ResearchWorkspace";
 import KnowledgeLibrary from "./components/KnowledgeLibrary";
@@ -267,45 +268,58 @@ function RecordModal({ module, record, onClose, onSaved, onError }: { module: Mo
     {kind === "note" && <><label>Subject / course<input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="e.g. MIS 306" /></label><label>Note content<textarea className="large-textarea" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write your notes, definitions, examples and references..." /></label></>}
     {kind === "path" && <><label>Description<textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What will you learn and why?" /></label><div className="form-two"><label>Status<select value={status} onChange={(e) => setStatus(e.target.value)}><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="paused">Paused</option><option value="completed">Completed</option></select></label><label>Progress (%)<input type="number" min="0" max="100" value={progress} onChange={(e) => setProgress(e.target.value)} /></label></div><label>Target date<input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} /></label></>}
     <label>Tags <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Separate tags with commas" /></label>
-    <div className="modal-actions"><button type="button" className="subtle-button" onClick={onClose}>Cancel</button><button className="primary-button" type="submit"><Check size={15} /> Save record</button></div>
-  </form></div>;
-}
-
-function StatisticsPage({ records, onRefresh, onError, onArchive, onDelete }: { records: DatasetRecord[]; onRefresh: () => Promise<void>; onError: (s: string) => void; onArchive: (id: string) => void; onDelete: (id: string) => void }) {
+    <div className="modal-actions"><button type="button" className="subtle-button" onClicfunction StatisticsPage({ records, onRefresh, onError, onArchive, onDelete }: { records: DatasetRecord[]; onRefresh: () => Promise<void>; onError: (s: string) => void; onArchive: (id: string) => void; onDelete: (id: string) => void }) {
   const [datasetId, setDatasetId] = useState("");
   const [column, setColumn] = useState(0);
+  const [xColumn, setXColumn] = useState(0);
+  const [yColumn, setYColumn] = useState(1);
   const [busy, setBusy] = useState(false);
   const dataset = records.find((r) => r.id === datasetId) ?? records.find((r) => !r.archivedAt);
-  const values = dataset ? numericValues(dataset, column) : [];
+  const values = dataset ? numericColumn(dataset.rows, column) : [];
   const result = describe(values);
+  const quality = dataset ? missingByColumn(dataset.headers, dataset.rows) : [];
+  const duplicateCount = dataset ? duplicateRowCount(dataset.rows) : 0;
+  const pairs = dataset ? pairedNumericRows(dataset.rows, xColumn, yColumn) : [];
+  const regression = correlationAndRegression(pairs);
+  const bins = histogram(values);
   const importFile = async (file?: File) => {
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".csv") && file.type !== "text/csv") { onError("For this first version, import a CSV file. XLSX support will be added separately."); return; }
+    if (!file.name.toLowerCase().endsWith(".csv") && file.type !== "text/csv") { onError("CSV import is supported in this version. XLSX support is not yet available."); return; }
     setBusy(true);
     try {
       const parsed = parseCSV(await file.text());
       if (!parsed.headers.length) throw new Error("The CSV file appears to be empty or has no header row.");
       const stamp = now();
-      await academicDb.datasets.add({ id: uid(), title: file.name.replace(/\.csv$/i, ""), fileName: file.name, mimeType: file.type || "text/csv", sizeBytes: file.size, rowCount: parsed.rows.length, columnCount: parsed.headers.length, headers: parsed.headers, rows: parsed.rows, blob: file, createdAt: stamp, updatedAt: stamp, tags: [] });
+      await academicDb.datasets.add({ id: uid(), title: file.name.replace(/\\.csv$/i, ""), fileName: file.name, mimeType: file.type || "text/csv", sizeBytes: file.size, rowCount: parsed.rows.length, columnCount: parsed.headers.length, headers: parsed.headers, rows: parsed.rows, blob: file, createdAt: stamp, updatedAt: stamp, tags: [] });
       await onRefresh(); onError("");
     } catch (e) { onError(e instanceof Error ? e.message : "Could not import CSV."); }
     finally { setBusy(false); }
   };
   return <div className="content-wrap module-view">
-    <div className="module-heading-row"><div><div className="eyebrow"><span className="eyebrow-line" /> DATA & METHODS</div><h1>Statistics Lab</h1><p className="welcome-subtitle">Import a CSV dataset and calculate descriptive statistics locally.</p></div><label className="primary-button upload-button"><Upload size={16} /> {busy ? "Importing..." : "Import CSV"}<input type="file" accept=".csv,text/csv" disabled={busy} onChange={(e) => { void importFile(e.target.files?.[0]); e.currentTarget.value = ""; }} /></label></div>
+    <div className="module-heading-row"><div><div className="eyebrow"><span className="eyebrow-line" /> DATA & METHODS</div><h1>Statistics Lab</h1><p className="welcome-subtitle">Explore data quality, distributions, correlation and simple linear regression — calculated locally.</p></div><label className="primary-button upload-button"><Upload size={16} /> {busy ? "Importing..." : "Import CSV"}<input type="file" accept=".csv,text/csv" disabled={busy} onChange={(e) => { void importFile(e.target.files?.[0]); e.currentTarget.value = ""; }} /></label></div>
     <div className="stats-workspace">
       <section className="panel"><div className="panel-heading"><div><span className="eyebrow">YOUR DATASETS</span><h3>Dataset manager</h3></div><FileSpreadsheet size={19} /></div>
-        {records.filter((r) => !r.archivedAt).length === 0 ? <div className="empty-inline">No datasets yet. Import a CSV file to begin.</div> : records.filter((r) => !r.archivedAt).map((r) => <div className={"dataset-row " + (dataset?.id === r.id ? "selected" : "")} key={r.id}><button className="dataset-select" onClick={() => { setDatasetId(r.id); setColumn(0); }}><strong>{r.title}</strong><small>{r.rowCount} rows · {r.columnCount} columns</small></button><button className="tiny-action" onClick={() => onArchive(r.id)}>Archive</button><button className="tiny-action danger-action" onClick={() => onDelete(r.id)}><Trash2 size={13} /></button></div>)}
+        {records.filter((r) => !r.archivedAt).length === 0 ? <div className="empty-inline">No datasets yet. Import a CSV file to begin.</div> : records.filter((r) => !r.archivedAt).map((r) => <div className={"dataset-row " + (dataset?.id === r.id ? "selected" : "")} key={r.id}><button className="dataset-select" onClick={() => { setDatasetId(r.id); setColumn(0); setXColumn(0); setYColumn(Math.min(1, r.columnCount - 1)); }}><strong>{r.title}</strong><small>{r.rowCount} rows · {r.columnCount} columns</small></button><button className="tiny-action" onClick={() => onArchive(r.id)}>Archive</button><button className="tiny-action danger-action" onClick={() => onDelete(r.id)}><Trash2 size={13} /></button></div>)}
       </section>
       <section className="panel analysis-panel"><div className="panel-heading"><div><span className="eyebrow">DESCRIPTIVE ANALYSIS</span><h3>{dataset ? dataset.title : "Select a dataset"}</h3></div><ChartNoAxesCombined size={20} /></div>
-        {dataset ? <><label className="column-picker">Numeric variable<select value={column} onChange={(e) => setColumn(Number(e.target.value))}>{dataset.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}</select></label>
+        {dataset ? <>
+          <label className="column-picker">Numeric variable<select value={column} onChange={(e) => setColumn(Number(e.target.value))}>{dataset.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}</select></label>
           {result ? <div className="metric-grid">{Object.entries({ "Valid N": result.count, Mean: fmt(result.mean), Median: fmt(result.median), Mode: result.mode, Minimum: fmt(result.min), Maximum: fmt(result.max), "Variance (population)": fmt(result.variance), "Std. deviation (population)": fmt(result.sd) }).map(([k, v]) => <div className="metric-card" key={k}><span>{k}</span><strong>{v}</strong></div>)}</div> : <div className="empty-inline">This column has no numeric values. Choose another variable.</div>}
+          {bins.length > 0 && <div className="analysis-block"><div className="analysis-block-title"><strong>Distribution</strong><span>Histogram · {values.length} valid values</span></div><div className="histogram">{bins.map((bin, index) => <div className="histogram-bin" key={index}><div className="histogram-bar-wrap"><span style={{height: `${Math.max(3, bin.count / Math.max(...bins.map((b) => b.count)) * 100)}%`}} /></div><strong>{bin.count}</strong><small>{bin.label}</small></div>)}</div></div>}
+          <div className="analysis-block"><div className="analysis-block-title"><strong>Data quality</strong><span>{dataset.rowCount} rows · {duplicateCount} repeated rows</span></div><div className="table-scroll"><table><thead><tr><th>Column</th><th>Blank cells</th><th>Non-numeric</th></tr></thead><tbody>{quality.map((item) => <tr key={item.header}><td>{item.header}</td><td>{item.missing}</td><td>{item.nonNumeric}</td></tr>)}</tbody></table></div><small>Repeated rows are counted after the first occurrence. No rows are changed or deleted automatically.</small></div>
+          {dataset.columnCount >= 2 && <div className="analysis-block"><div className="analysis-block-title"><strong>Correlation & simple linear regression</strong><span>Pairwise complete numeric rows</span></div><div className="pair-selectors"><label>X variable<select value={xColumn} onChange={(e) => setXColumn(Number(e.target.value))}>{dataset.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}</select></label><label>Y variable<select value={yColumn} onChange={(e) => setYColumn(Number(e.target.value))}>{dataset.headers.map((h, i) => <option key={i} value={i}>{h}</option>)}</select></label></div>
+            {regression ? <div className="metric-grid regression-grid"><div className="metric-card"><span>Paired N</span><strong>{regression.n}</strong></div><div className="metric-card"><span>Pearson r</span><strong>{regression.correlation === null ? "Undefined" : fmt(regression.correlation)}</strong></div><div className="metric-card"><span>R²</span><strong>{regression.rSquared === null ? "Undefined" : fmt(regression.rSquared)}</strong></div><div className="metric-card"><span>Slope</span><strong>{regression.slope === null ? "Undefined" : fmt(regression.slope)}</strong></div><div className="metric-card"><span>Intercept</span><strong>{regression.intercept === null ? "Undefined" : fmt(regression.intercept)}</strong></div></div> : <div className="empty-inline">At least two paired numeric observations are required.</div>}
+            {regression?.slope !== null && regression?.slope !== undefined && regression.intercept !== null && <p className="equation-note">Estimated line: ŷ = {fmt(regression.intercept)} + ({fmt(regression.slope)} × X)</p>}
+          </div>}
           <div className="data-preview"><strong>Data preview</strong><div className="table-scroll"><table><thead><tr>{dataset.headers.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{dataset.rows.slice(0, 8).map((r, i) => <tr key={i}>{dataset.headers.map((_, j) => <td key={j}>{r[j]}</td>)}</tr>)}</tbody></table></div><small>Showing up to 8 of {dataset.rowCount} rows.</small></div>
           <button className="subtle-button" onClick={() => downloadBlob(dataset.blob, dataset.fileName)}><ArrowDownToLine size={14} /> Download original CSV</button>
         </> : <div className="empty-state compact"><FileSpreadsheet size={26} /><h3>Your analysis starts with data</h3><p>Import a CSV file. The file stays in this browser; calculations run locally.</p></div>}
       </section>
     </div>
-    <div className="method-note"><strong>Method note:</strong> Variance and standard deviation currently use the population formula (divide by N). Missing or non-numeric cells are excluded from numeric summaries. These statistics are descriptive, not a substitute for selecting an appropriate inferential test.</div>
+    <div className="method-note"><strong>Method note:</strong> Descriptive variance and standard deviation use population formulas (divide by N). Correlation is Pearson's r; regression is ordinary least squares with one X and one Y variable. Missing and non-numeric values are excluded pairwise. Correlation does not establish causation; these tools do not yet calculate confidence intervals or hypothesis-test p-values.</div>
+  </div>;
+}
+ed from numeric summaries. These statistics are descriptive, not a substitute for selecting an appropriate inferential test.</div>
   </div>;
 }
 
