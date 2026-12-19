@@ -82,3 +82,31 @@ Literature records are stored in this browser's IndexedDB. Include them in your 
 ### Backups and literature records
 
 The current JSON backup includes your literature library as well as ideas, notes, learning paths and dataset tables. Version 1 backups made before the literature manager was added can still be restored; they simply contain no literature records. Restore merges records by ID and keeps unrelated records already in the browser.
+
+
+## Research projects, Writing Studio and Research Journal
+
+1. In Research Lab, scroll below the Literature Manager to **Research workspace**.
+2. Under **Projects**, create a project and record its research area, question, objectives, methodology notes, design template, dates and milestones. Milestones are currently stored as a simple line-by-line checklist text field.
+3. Under **Writing Studio**, create drafts for sections such as Introduction, Literature Review, Methodology, Results and Discussion. Optionally link each draft to a project and set its status.
+4. Under **Research Journal**, record dated ideas, progress updates, reflections and decisions. Entries can be linked to a project.
+
+## Knowledge Library
+
+Below your regular notes in Knowledge Base, use the three tabs:
+- **Concept cards** for definitions, explanations and examples.
+- **Course library** for course summaries, codes and resource links.
+- **Case studies** for real-world examples, analysis and takeaways.
+
+You can link entries by entering the exact titles of existing library items, separated by commas. The cards show outgoing links and backlinks. Rename a linked item carefully: links are stored by record ID, so existing links remain attached.
+
+## Learning workspace
+
+Below your learning paths in Learning Hub:
+- **Course manager** records providers, course codes, links, status, progress and target dates.
+- **Skill tracker** records current level, target level, progress, evidence and next action.
+- **Learning journal** records a dated study session, related skill, minutes spent and key takeaway.
+
+## Backup version 3
+
+New backups now include research projects, writing drafts, research journal entries, knowledge library entries, courses, skills and learning journal entries. Keep exporting backups after important changes. Restoring merges records by ID and does not delete unrelated records already stored in the browser.
