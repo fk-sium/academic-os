@@ -18,6 +18,7 @@ export default function LiteratureManager() {
   const [form, setForm] = useState(emptyItem());
   const [tags, setTags] = useState("");
   const [showArchived, setShowArchived] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState("");
 
   const refresh = async () => {
@@ -32,16 +33,17 @@ export default function LiteratureManager() {
     return text.includes(search.toLowerCase());
   }), [items, search, showArchived]);
 
-  const startNew = () => { setEditing(null); setForm(emptyItem()); setTags(""); setError(""); };
+  const startNew = () => { setEditing(null); setForm(emptyItem()); setTags(""); setError(""); setShowForm(true); };
   const startEdit = (item: LiteratureItem) => {
     setEditing(item);
     const { id: _id, createdAt: _created, updatedAt: _updated, tags: itemTags, archivedAt: _archived, ...values } = item;
     setForm({ ...emptyItem(), ...values });
     setTags(itemTags.join(", "));
     setError("");
+    setShowForm(true);
   };
-  const close = () => { setEditing(null); setForm(emptyItem()); setTags(""); setError(""); };
-  const update = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
+  const close = () => { setEditing(null); setForm(emptyItem()); setTags(""); setError(""); setShowForm(false); };
+  const update = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value } as typeof current));
 
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -106,7 +108,7 @@ export default function LiteratureManager() {
       </article>)}</div>
     }
 
-    {(editing || form.title !== "" || error !== "") && <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+    {showForm && <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <form className="record-modal literature-modal" onSubmit={(e) => void save(e)}>
         <div className="modal-heading"><div><span className="eyebrow">RESEARCH LAB</span><h2>{editing ? "Review literature" : "Add literature source"}</h2></div><button type="button" className="icon-button" onClick={close}><X size={17} /></button></div>
         {error && <div className="error-banner">{error}</div>}
