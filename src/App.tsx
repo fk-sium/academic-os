@@ -268,7 +268,11 @@ function RecordModal({ module, record, onClose, onSaved, onError }: { module: Mo
     {kind === "note" && <><label>Subject / course<input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="e.g. MIS 306" /></label><label>Note content<textarea className="large-textarea" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write your notes, definitions, examples and references..." /></label></>}
     {kind === "path" && <><label>Description<textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What will you learn and why?" /></label><div className="form-two"><label>Status<select value={status} onChange={(e) => setStatus(e.target.value)}><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="paused">Paused</option><option value="completed">Completed</option></select></label><label>Progress (%)<input type="number" min="0" max="100" value={progress} onChange={(e) => setProgress(e.target.value)} /></label></div><label>Target date<input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} /></label></>}
     <label>Tags <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Separate tags with commas" /></label>
-    <div className="modal-actions"><button type="button" className="subtle-button" onClicfunction StatisticsPage({ records, onRefresh, onError, onArchive, onDelete }: { records: DatasetRecord[]; onRefresh: () => Promise<void>; onError: (s: string) => void; onArchive: (id: string) => void; onDelete: (id: string) => void }) {
+    <div className="modal-actions"><button type="button" className="subtle-button" onClick={onClose}>Cancel</button><button className="primary-button" type="submit"><Check size={15} /> Save record</button></div>
+  </form></div>;
+}
+
+function StatisticsPage({ records, onRefresh, onError, onArchive, onDelete }: { records: DatasetRecord[]; onRefresh: () => Promise<void>; onError: (s: string) => void; onArchive: (id: string) => void; onDelete: (id: string) => void }) {
   const [datasetId, setDatasetId] = useState("");
   const [column, setColumn] = useState(0);
   const [xColumn, setXColumn] = useState(0);
@@ -290,7 +294,7 @@ function RecordModal({ module, record, onClose, onSaved, onError }: { module: Mo
       const parsed = parseCSV(await file.text());
       if (!parsed.headers.length) throw new Error("The CSV file appears to be empty or has no header row.");
       const stamp = now();
-      await academicDb.datasets.add({ id: uid(), title: file.name.replace(/\\.csv$/i, ""), fileName: file.name, mimeType: file.type || "text/csv", sizeBytes: file.size, rowCount: parsed.rows.length, columnCount: parsed.headers.length, headers: parsed.headers, rows: parsed.rows, blob: file, createdAt: stamp, updatedAt: stamp, tags: [] });
+      await academicDb.datasets.add({ id: uid(), title: file.name.replace(/\.csv$/i, ""), fileName: file.name, mimeType: file.type || "text/csv", sizeBytes: file.size, rowCount: parsed.rows.length, columnCount: parsed.headers.length, headers: parsed.headers, rows: parsed.rows, blob: file, createdAt: stamp, updatedAt: stamp, tags: [] });
       await onRefresh(); onError("");
     } catch (e) { onError(e instanceof Error ? e.message : "Could not import CSV."); }
     finally { setBusy(false); }
