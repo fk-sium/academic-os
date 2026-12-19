@@ -77,7 +77,6 @@ function App() {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<AnyRecord | null>(null);
   const [showForm, setShowForm] = useState(false);
-  const [selectedColumn, setSelectedColumn] = useState(0);
   const [showArchived, setShowArchived] = useState(false);
 
   const refresh = useCallback(async () => {
@@ -184,7 +183,7 @@ function App() {
             active === "research" ? <ResearchPage records={ideas} onNew={createNew} onEdit={editRecord} onArchive={(id) => void archiveRecord("idea", id)} onRestore={(id) => void restoreRecord("idea", id)} onDelete={(id) => void deleteRecord("idea", id)} archived={showArchived} onToggleArchived={() => setShowArchived(!showArchived)} /> :
             active === "knowledge" ? <KnowledgePage records={notes} onNew={createNew} onEdit={editRecord} onArchive={(id) => void archiveRecord("note", id)} onRestore={(id) => void restoreRecord("note", id)} onDelete={(id) => void deleteRecord("note", id)} archived={showArchived} onToggleArchived={() => setShowArchived(!showArchived)} /> :
             active === "learning" ? <LearningPage records={paths} onNew={createNew} onEdit={editRecord} onArchive={(id) => void archiveRecord("path", id)} onRestore={(id) => void restoreRecord("path", id)} onDelete={(id) => void deleteRecord("path", id)} archived={showArchived} onToggleArchived={() => setShowArchived(!showArchived)} /> :
-            <StatisticsPage records={datasets} onRefresh={refresh} onError={setError} onEdit={editRecord} onArchive={(id) => void archiveRecord("dataset", id)} onDelete={(id) => void deleteRecord("dataset", id)} />}
+            <StatisticsPage records={datasets} onRefresh={refresh} onError={setError} onArchive={(id) => void archiveRecord("dataset", id)} onDelete={(id) => void deleteRecord("dataset", id)} />}
           <footer className="footer"><span>ACADEMIC OS <span className="footer-dot">•</span> PRIVATE ACADEMIC WORKSPACE</span><span>Built for learning, research & discovery.</span></footer>
         </div>
       </main>
