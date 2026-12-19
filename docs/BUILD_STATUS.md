@@ -20,8 +20,8 @@ Last updated: 2026-12-20
 
 ## Known limitations / next development milestones
 
-- [ ] Verify production build for the latest functional update.
-- [ ] Enable GitHub Pages in repository settings and verify deployment. A previous deployment attempt built successfully but failed at deployment because GitHub Pages was not enabled (HTTP 404).
+- [x] Verify production build for the core functional update (GitHub Actions TypeScript + Vite build passed on commit `af4112660ac36ea708a94411caa1b77a7957873f`).
+- [ ] Enable GitHub Pages in repository settings and verify deployment. The latest build passed. Deployment still fails at the GitHub Pages deployment step with HTTP 404 because Pages has not been enabled in repository settings.
 - [ ] Research Lab: literature manager, review matrix, research project workspaces, research design templates, writing studio and journal.
 - [ ] Statistics Lab: XLSX import, missing-value/duplicate inspection, charts, correlation, regression, t-tests, ANOVA, chi-square and confidence intervals.
 - [ ] Knowledge Base: concept cards, course libraries, case-study records, backlinks and document text indexing.
