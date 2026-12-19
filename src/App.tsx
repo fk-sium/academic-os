@@ -137,7 +137,7 @@ function App() {
   };
 
   const exportBackup = async () => {
-    const backup = { product: "Academic OS", version: 1, exportedAt: now(), ideas: await academicDb.researchIdeas.toArray(), notes: await academicDb.notes.toArray(), paths: await academicDb.learningPaths.toArray(), datasets: (await academicDb.datasets.toArray()).map(({ blob: _blob, ...record }) => record) };
+    const backup = { product: "Academic OS", version: 2, exportedAt: now(), ideas: await academicDb.researchIdeas.toArray(), literature: await academicDb.literature.toArray(), notes: await academicDb.notes.toArray(), paths: await academicDb.learningPaths.toArray(), datasets: (await academicDb.datasets.toArray()).map(({ blob: _blob, ...record }) => record) };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     downloadBlob(blob, "academic-os-backup.json");
   };
@@ -145,11 +145,12 @@ function App() {
     try {
       const data = JSON.parse(await file.text());
       if (data.product !== "Academic OS") throw new Error("This is not an Academic OS backup.");
-      await academicDb.transaction("rw", academicDb.researchIdeas, academicDb.notes, academicDb.learningPaths, academicDb.datasets, async () => {
+      await academicDb.transaction("rw", academicDb.researchIdeas, academicDb.literature, academicDb.notes, academicDb.learningPaths, academicDb.datasets, async () => {
         if (Array.isArray(data.ideas)) await academicDb.researchIdeas.bulkPut(data.ideas);
+        if (Array.isArray(data.literature)) await academicDb.literature.bulkPut(data.literature);
         if (Array.isArray(data.notes)) await academicDb.notes.bulkPut(data.notes);
         if (Array.isArray(data.paths)) await academicDb.learningPaths.bulkPut(data.paths);
-        if (Array.isArray(data.datasets)) await academicDb.datasets.bulkPut(data.datasets.map((item: Omit<DatasetRecord, "blob"> & { blob?: unknown }) => ({ ...item, blob: new Blob([item.rows.map((row) => row.join(",")).join("\\n")], { type: item.mimeType || "text/csv" }) })));
+        if (Array.isArray(data.datasets)) await academicDb.datasets.bulkPut(data.datasets.map((item: Omit<DatasetRecord, "blob"> & { blob?: unknown }) => { const csv = [item.headers ?? [], ...(item.rows ?? [])].map((row) => row.map((cell) => { const value = String(cell ?? ""); return /[",\\r\\n]/.test(value) ? `"${value.replace(/"/g, `""`)}"` : value; }).join(",")).join("\\r\\n"); return { ...item, headers: item.headers ?? [], rows: item.rows ?? [], blob: new Blob([csv], { type: item.mimeType || "text/csv" }) }; }));
       });
       await refresh(); setError("");
       window.alert("Backup restored. Matching IDs were updated; other records were retained.");
