@@ -45,14 +45,20 @@ There is no remote identity server. Initial single-user access can use an option
 
 ## Local AI
 
-- The app uses a provider adapter.
-- Default provider: Ollama running on the user's computer.
-- User chooses and downloads a model suitable for their hardware.
-- The app checks connectivity and displays setup instructions.
-- No model download or inference is performed silently.
+The current target hardware is Windows with 8GB RAM and no dedicated GPU. Use the constrained CPU-only profile in `docs/LOCAL_AI_HARDWARE_PROFILE.md`.
+
+- The app uses a provider adapter and a no-AI fallback.
+- Ollama is optional and runs on the user's own computer.
+- Start by testing a 1B–1.5B 4-bit model with a 2K context.
+- A 2B–3B model is experimental only if memory headroom allows.
+- Do not recommend 7B/8B models as the default on an 8GB Windows machine.
+- One model and one active request at a time.
+- Model download requires explicit user confirmation.
+- Retrieval from IndexedDB happens before generation; send only a few relevant snippets.
+- Statistical calculations are deterministic and local; AI only explains computed results.
+- No cloud AI fallback is enabled.
+- AI unavailability must not disable core product functionality.
 - Browser-to-localhost connectivity and Ollama CORS configuration must be documented and tested.
-- If the local model is unavailable, non-AI functionality remains available.
-- No cloud AI fallback is enabled by default.
 
 ## GitHub Pages constraints
 
