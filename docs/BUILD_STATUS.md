@@ -4,34 +4,41 @@ Last updated: 2026-12-20
 
 ## Completed in repository
 
-- [x] Repository initialized.
-- [x] Zero-cost policy documented.
-- [x] Master PRD added.
-- [x] Local-first architecture documented.
-- [x] React + TypeScript + Vite project scaffold added.
-- [x] Premium responsive application shell added.
-- [x] Four-module navigation and overview screens added.
-- [x] GitHub Pages deployment workflow added.
-- [x] Initial IndexedDB schema added.
-- [x] Product scope changed to explicitly non-AI.
-- [x] AI assistant navigation and dashboard placeholder removed.
+- [x] Repository initialized and zero-cost policy documented.
+- [x] Non-AI product scope and local-first architecture documented.
+- [x] React + TypeScript + Vite project scaffold and responsive dashboard.
+- [x] Four-module navigation: Research Lab, Statistics Lab, Knowledge Base, Learning Hub.
+- [x] Dexie / IndexedDB persistence for core records.
+- [x] Research Lab: create, edit, archive, restore and permanently delete research ideas; area, question, feasibility, status and tags.
+- [x] Knowledge Base: create, edit, archive, restore and permanently delete notes; subject, content and tags.
+- [x] Learning Hub: create, edit, archive, restore and permanently delete learning paths; status, progress, target date and tags.
+- [x] Statistics Lab: CSV import, dataset list, data preview, numeric-column selection and descriptive statistics (count, mean, median, mode, minimum, maximum, population variance and population standard deviation).
+- [x] Global search across saved ideas, notes, learning paths and datasets.
+- [x] JSON backup export and restore for local records.
+- [x] Dark/light theme and responsive navigation.
+- [x] GitHub Pages workflow configured.
 
-## Not yet completed
+## Known limitations / next development milestones
 
-- [ ] Install dependencies and run a production build.
-- [ ] Verify GitHub Actions deployment.
-- [ ] Implement persistent CRUD workflows for Research Lab.
-- [ ] Implement Knowledge Base notes and concept management.
-- [ ] Implement Learning Hub paths, courses and skills.
-- [ ] Implement dataset import and statistical calculations.
-- [ ] Implement backup and restore.
-- [ ] Add global search across local records.
-- [ ] Add automated tests and security/privacy review.
+- [ ] Verify production build for the latest functional update.
+- [ ] Enable GitHub Pages in repository settings and verify deployment. A previous deployment attempt built successfully but failed at deployment because GitHub Pages was not enabled (HTTP 404).
+- [ ] Research Lab: literature manager, review matrix, research project workspaces, research design templates, writing studio and journal.
+- [ ] Statistics Lab: XLSX import, missing-value/duplicate inspection, charts, correlation, regression, t-tests, ANOVA, chi-square and confidence intervals.
+- [ ] Knowledge Base: concept cards, course libraries, case-study records, backlinks and document text indexing.
+- [ ] Learning Hub: course manager, skill tracker, quizzes, practice exercises and learning journal.
+- [ ] Improve backup format for large files and add restore validation / backup version migration.
+- [ ] Add automated tests for CSV parsing, statistics and data migrations.
+- [ ] Accessibility, large-dataset performance and browser-storage quota testing.
+- [ ] Add a clear local-data reset and storage-usage screen.
 
 ## Current status
 
-The repository contains the initial application shell and architecture foundation. The module screens are currently navigational scaffolds, not completed functional modules. The production build and deployment have not yet been verified. No AI runtime, model or AI API is part of the product scope.
+The first functional milestone is implemented in the repository. The four module areas now have working core workflows rather than placeholder-only pages. This is not yet the complete PRD: the advanced workspaces and inferential statistics listed above remain planned. Build and deployment status must be confirmed from the latest GitHub Actions run before calling the current release verified.
 
-## Cost and AI policy
+## Non-negotiable product policy
 
-No paid services are required or authorized. Academic OS is intentionally non-AI. Local-first storage and browser-based computation are the default.
+- Total required cost: ৳0.
+- No AI, AI APIs, model runtimes or model downloads.
+- No paid hosting, database, domain, subscription or licence.
+- No surprise billing or automatic paid upgrades.
+- Local records remain in this browser unless the user exports them. Clearing browser data can remove records.
