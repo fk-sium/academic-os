@@ -14,7 +14,8 @@ Last updated: 2026-12-20
 - [x] Learning Hub: create, edit, archive, restore and permanently delete learning paths; status, progress, target date and tags.
 - [x] Statistics Lab: CSV import, dataset list, data preview, numeric-column selection and descriptive statistics (count, mean, median, mode, minimum, maximum, population variance and population standard deviation).
 - [x] Global search across saved ideas, notes, learning paths and datasets.
-- [x] JSON backup export and restore for local records.
+- [x] JSON backup export and restore for local records, including literature records (backup format version 2; earlier backups without literature remain restorable).
+- [x] Rebuild imported dataset CSV files with proper quoting for commas, quotes and line breaks.
 - [x] Dark/light theme and responsive navigation.
 - [x] GitHub Pages workflow configured.
 
