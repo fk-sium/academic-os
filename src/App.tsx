@@ -323,9 +323,6 @@ function StatisticsPage({ records, onRefresh, onError, onArchive, onDelete }: { 
     <div className="method-note"><strong>Method note:</strong> Descriptive variance and standard deviation use population formulas (divide by N). Correlation is Pearson's r; regression is ordinary least squares with one X and one Y variable. Missing and non-numeric values are excluded pairwise. Correlation does not establish causation; these tools do not yet calculate confidence intervals or hypothesis-test p-values.</div>
   </div>;
 }
-ed from numeric summaries. These statistics are descriptive, not a substitute for selecting an appropriate inferential test.</div>
-  </div>;
-}
 
 function downloadBlob(blob: Blob, name: string) { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url); }
 export default App;
