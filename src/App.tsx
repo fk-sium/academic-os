@@ -150,7 +150,7 @@ function App() {
         if (Array.isArray(data.literature)) await academicDb.literature.bulkPut(data.literature);
         if (Array.isArray(data.notes)) await academicDb.notes.bulkPut(data.notes);
         if (Array.isArray(data.paths)) await academicDb.learningPaths.bulkPut(data.paths);
-        if (Array.isArray(data.datasets)) await academicDb.datasets.bulkPut(data.datasets.map((item: Omit<DatasetRecord, "blob"> & { blob?: unknown }) => { const csv = [item.headers ?? [], ...(item.rows ?? [])].map((row) => row.map((cell) => { const value = String(cell ?? ""); return /[",\\r\\n]/.test(value) ? `"${value.replace(/"/g, `""`)}"` : value; }).join(",")).join("\\r\\n"); return { ...item, headers: item.headers ?? [], rows: item.rows ?? [], blob: new Blob([csv], { type: item.mimeType || "text/csv" }) }; }));
+        if (Array.isArray(data.datasets)) await academicDb.datasets.bulkPut(data.datasets.map((item: Omit<DatasetRecord, "blob"> & { blob?: unknown }) => { const csv = [item.headers ?? [], ...(item.rows ?? [])].map((row) => row.map((cell) => { const value = String(cell ?? ""); return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, `""`)}"` : value; }).join(",")).join("\r\n"); return { ...item, headers: item.headers ?? [], rows: item.rows ?? [], blob: new Blob([csv], { type: item.mimeType || "text/csv" }) }; }));
       });
       await refresh(); setError("");
       window.alert("Backup restored. Matching IDs were updated; other records were retained.");
