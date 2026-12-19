@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import {
   Activity, ArrowUpRight, BookOpen, BrainCircuit, ChartNoAxesCombined,
-  ChevronDown, Command, FileText, FolderOpen, GraduationCap, Layers3,
-  Library, Lightbulb, Menu, Microscope, Moon, Plus, Search, Settings2,
+  Command, FileText, FolderOpen, GraduationCap, Layers3,
+  Library, Lightbulb, Menu, Microscope, Moon, Search, Settings2,
   Sparkles, Sun, Target, X,
 } from "lucide-react";
 
