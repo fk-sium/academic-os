@@ -6,6 +6,7 @@ import {
   Plus, Search, Settings2, Sun, Target, Trash2, Upload, X,
 } from "lucide-react";
 import { academicDb, type DatasetRecord, type KnowledgeNote, type LearningPath, type ResearchIdea } from "./data/db";
+import LiteratureManager from "./components/LiteratureManager";
 
 type ModuleId = "overview" | "research" | "statistics" | "knowledge" | "learning";
 type RecordKind = "idea" | "note" | "path" | "dataset";
@@ -218,7 +219,7 @@ function RecordList<T extends AnyRecord>({ records, kind, empty, actions }: { re
       <div className="record-grid">{visible.map((r) => <article className="record-card" key={r.id}><div className="record-top"><span className="record-date">{new Date(r.updatedAt).toLocaleDateString()}</span><span className="record-kind">{kind === "idea" ? (r as ResearchIdea).status.replace("-", " ") : kind === "note" ? (r as KnowledgeNote).subject || "Note" : (r as LearningPath).status.replace("-", " ")}</span></div><h3>{r.title}</h3><p>{kind === "idea" ? (r as ResearchIdea).description || (r as ResearchIdea).researchQuestion : kind === "note" ? (r as KnowledgeNote).body : (r as LearningPath).description}</p><div className="tag-row">{r.tags.slice(0, 4).map((t) => <span key={t}>{t}</span>)}</div><div className="record-actions">{r.archivedAt ? <button onClick={() => actions.onRestore(r.id)}><Check size={14} /> Restore</button> : <button onClick={() => actions.onEdit(r)}><FileText size={14} /> Edit</button>}<button className="danger-action" onClick={() => actions.onDelete(r.id)}><Trash2 size={14} /> Delete</button>{!r.archivedAt && <button onClick={() => actions.onArchive(r.id)}>Archive</button>}</div></article>)}</div>}
   </div>;
 }
-function ResearchPage(props: { records: ResearchIdea[] } & RecordActions) { return <RecordList records={props.records} kind="idea" empty="Capture questions, evaluate feasibility and develop research ideas." actions={props} />; }
+function ResearchPage(props: { records: ResearchIdea[] } & RecordActions) { return <><RecordList records={props.records} kind="idea" empty="Capture questions, evaluate feasibility and develop research ideas." actions={props} /><div className="content-wrap"><LiteratureManager /></div></>; }
 function KnowledgePage(props: { records: KnowledgeNote[] } & RecordActions) { return <RecordList records={props.records} kind="note" empty="Keep your course notes, concepts and references in one searchable place." actions={props} />; }
 function LearningPage(props: { records: LearningPath[] } & RecordActions) { return <RecordList records={props.records} kind="path" empty="Plan learning journeys and track your progress." actions={props} />; }
 
