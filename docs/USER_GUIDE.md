@@ -55,7 +55,7 @@ Do not clear browser site data unless you have exported a backup first. Use the 
 
 ## Global search
 
-Use the search box in the top bar to search titles and short details across saved research ideas, notes, learning paths and datasets. Select a result to open its module.
+Use the search box in the top bar to search titles and short details across the original core records. The Literature Manager, Research workspace, Knowledge Library and Learning workspace also have their own filters within each section.
 
 ## Important safety notes
 
